@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "peak-rate-designer"
+version = "0.1.0"
+description = "Revenue-neutral residential time-of-use rate in live-formula Excel, solved in closed form on load-shifted, survey-weighted billing determinants."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "peak-rate-designer contributors" }]
+dependencies = [
+    "openpyxl>=3.1",
+    "formulas>=1.2",
+    "numpy>=2.0,<2.6",
+    "pandas>=2.2",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+peak-rate-designer = "peak_rate_designer.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/peak_rate_designer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
